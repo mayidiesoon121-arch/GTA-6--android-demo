@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA VI Mobile Demo</title>
+<style>
+* {box-sizing:border-box}
+body {
+ margin:0;
+ background:#080808;
+ color:white;
+ font-family:Arial;
+ text-align:center;
+}
+.screen {
+ height:100vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ background:linear-gradient(160deg,#171027,#682d62,#e77a65);
+}
+h1 {
+ font-size:55px;
+ line-height:1;
+ text-shadow:3px 4px #111;
+}
+h2 {
+ letter-spacing:8px;
+ color:#ffe0b8;
+}
+button {
+ background:#fff;
+ color:#111;
+ border:0;
+ padding:17px 45px;
+ font-size:18px;
+ border-radius:5px;
+ font-weight:bold;
+}
+#loading {display:none;margin-top:25px}
+small {position:absolute;bottom:12px;font-size:10px}
+</style>
+</head>
+<body>
+<div class="screen">
+<h2>WELCOME TO</h2>
+<h1>GRAND<br>AUTO VI</h1>
+<p>VICE CITY</p>
+<button onclick="start()">START</button>
+<div id="loading">Loading Vice City... 0%</div>
+<small>Unofficial fan-made mobile concept. Not the actual GTA VI game.</small>
+</div>
+<script>
+function start(){
+ document.getElementById("loading").style.display="block";
+ let n=0;
+ let timer=setInterval(()=>{
+ n+=5;
+ document.getElementById("loading").innerText=
+ "Loading Vice City... "+n+"%";
+ if(n>=100){
+ clearInterval(timer);
+ document.getElementById("loading").innerText=
+ "Welcome to Vice City!";
+ }
+ },300);
+}
+</script>
+</body>
+</html>
